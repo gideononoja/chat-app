@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Chat</title>
+<style>
+  body { 
+    font-family: Arial; 
+    background: #ffe6e6; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    margin: 0; 
+    padding: 20px; 
+  }
+
+  h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+  }
+
+  #messages { 
+    list-style: none; 
+    padding: 95px; 
+    max-height: 70vh; /* large and responsive height */
+    overflow-y: scroll; 
+    width: 95%; 
+    max-width: 900px; /* larger width */
+    border: 2px solid #ccc; 
+    border-radius: 15px; 
+    background: white; 
+    font-size: 50px; 
+    box-sizing: border-box;
+  }
+
+  #messages li { 
+    padding: 14px 20px; 
+    margin: 10px 0; 
+    border-radius: 20px; 
+    word-wrap: break-word; 
+    max-width: 80%; 
+  }
+
+  .user { 
+    background-color: #ff99cc; 
+    color: white; 
+    text-align: right; 
+    margin-left: auto;
+  }
+
+  .other { 
+    background-color: #eee; 
+    color: #333; 
+    text-align: left; 
+    margin-right: auto;
+  }
+
+  #form { 
+    display: flex; 
+    margin-top: 15px; 
+    width: 95%; 
+    max-width: 900px; 
+  }
+
+  #input { 
+    flex: 1; 
+    padding: 20px; 
+    font-size: 22px; 
+    border-radius: 10px; 
+    border: 1px solid #ccc; 
+  }
+
+  #send { 
+    padding: 20px 30px; 
+    margin-left: 5px; 
+    font-size: 22px; 
+    border-radius: 10px; 
+    border: none; 
+    background-color: #ff66aa; 
+    color: white; 
+    cursor: pointer; 
+  }
+
+  /* Make chat area scroll smoothly on small screens */
+  @media (max-width: 600px) {
+    #messages { max-height: 70vh; font-size: 18px; }
+    #input, #send { font-size: 18px; padding: 15px; }
+  }
+</style>
+</head>
+<body>
+
+<h2>Chat 💖</h2>
+<ul id="messages"></ul>
+<form id="form">
+  <input id="input" autocomplete="off" placeholder="Type your message..." />
+  <button id="send">Send</button>
+</form>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
